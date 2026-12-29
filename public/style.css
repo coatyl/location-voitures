@@ -1,0 +1,205 @@
+/* Couleurs */
+:root {
+  --route: #23282b;
+  --jaune: #f5b800;
+  --fond: #f3f1ea;
+  --bordure: #dcd8cc;
+  --vert: #2e8b57;
+  --rouge: #b03224;
+}
+
+/* Page */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--route);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+h1, h2, th, .menu, .compteur, .plaque {
+  font-family: Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+/* Menu : une route avec sa ligne jaune */
+.menu, .menu div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.menu {
+  padding: 1rem max(1rem, (100% - 1168px) / 2) 1.6rem;
+  background:
+    repeating-linear-gradient(90deg, var(--jaune) 0 36px, transparent 36px 64px) 0 calc(100% - 0.5rem) / 100% 4px no-repeat,
+    var(--route);
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--jaune);
+}
+
+.menu .marque {
+  font-size: 1.4rem;
+  margin-right: auto;
+}
+
+/* Blocs blancs : formulaires et tableaux */
+.bloc {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+/* Grille : autant de colonnes que la largeur le permet */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+
+.actions {
+  grid-column: 1 / -1;
+}
+
+/* Tableaux */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+td form {
+  display: inline;
+}
+
+details form {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 11rem;
+  padding: 0.5rem 0;
+}
+
+/* Champs et boutons */
+input, select, button, .bouton {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+}
+
+button, .bouton {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  text-decoration: none;
+  background: var(--jaune);
+  border-color: var(--jaune);
+  cursor: pointer;
+}
+
+button:hover, .bouton:hover {
+  background: #dfa700;
+}
+
+.bouton.simple {
+  background: white;
+  border-color: var(--route);
+}
+
+button.supprimer {
+  padding: 0.4rem 0;
+  color: var(--rouge);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+/* Messages */
+.message {
+  background: white;
+  border-left: 6px solid var(--vert);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.message.erreur {
+  border-color: var(--rouge);
+}
+
+/* Immatriculation (une plaque) et statut (un point de couleur) */
+.plaque, .statut {
+  white-space: nowrap;
+}
+
+.plaque {
+  border: 2px solid var(--route);
+  border-radius: 5px;
+  padding: 0.15rem 0.5rem;
+}
+
+.statut::before {
+  content: "";
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  background: gray;
+}
+
+.statut[data-statut="disponible"]::before, .statut[data-statut="confirmée"]::before { background: var(--vert); }
+.statut[data-statut="louée"]::before, .statut[data-statut="en attente"]::before { background: var(--jaune); }
+.statut[data-statut="entretien"]::before, .statut[data-statut="annulée"]::before { background: var(--rouge); }
+
+/* Accueil : des chiffres comme au compteur kilométrique */
+.compteur {
+  width: fit-content;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--route);
+  color: var(--jaune);
+  border-radius: 8px;
+  font-size: 2.5rem;
+  letter-spacing: 0.3rem;
+  line-height: 1;
+}
