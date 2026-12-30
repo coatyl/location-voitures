@@ -8,6 +8,13 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Les employés qui peuvent se connecter
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('email')->unique();
+            $table->string('password');
+        });
+
         // Ordre : une table vient après celles dont elle dépend
         Schema::create('categorie', function (Blueprint $table) {
             $table->id('id_categorie');
@@ -98,5 +105,6 @@ return new class extends Migration
         Schema::dropIfExists('client');
         Schema::dropIfExists('voiture');
         Schema::dropIfExists('categorie');
+        Schema::dropIfExists('users');
     }
 };

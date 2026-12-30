@@ -10,11 +10,18 @@
   <!-- Menu commun à toutes les pages -->
   <nav class="menu">
     <a href="/" class="marque">Location de voitures</a>
-    <div>
-      <a href="/voitures">Voitures</a>
-      <a href="/clients">Clients</a>
-      <a href="/reservations">Réservations</a>
-    </div>
+    <!-- auth : visible seulement quand on est connecté -->
+    @auth
+      <div>
+        <a href="/voitures">Voitures</a>
+        <a href="/clients">Clients</a>
+        <a href="/reservations">Réservations</a>
+        <form method="post" action="/deconnexion">
+          @csrf
+          <button>Déconnexion</button>
+        </form>
+      </div>
+    @endauth
   </nav>
 
   <main>

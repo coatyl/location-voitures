@@ -1,0 +1,10 @@
+# Réglages et mots de passe de chaque PC
+.env
+
+# Recréés automatiquement
+/vendor/
+/bootstrap/cache/*.php
+/storage/framework/views/*.php
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/logs/
