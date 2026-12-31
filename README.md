@@ -32,6 +32,7 @@ Pour remettre les données de départ : importer à nouveau `database/location_v
 | `app/Controllers` | ce que fait chaque page |
 | `app/Models` | une classe par table |
 | `resources/views` | les pages HTML |
+| `lang/fr` | les messages d'erreur des formulaires, en français |
 | `public/style.css` | le style des pages |
 | `public/reservation.js` | les voitures libres et le prix, en JavaScript |
 | `database` | les tables et les données de départ |
